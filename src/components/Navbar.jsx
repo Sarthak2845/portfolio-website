@@ -1,98 +1,112 @@
-import { motion } from "motion/react"
-import { useState } from "react"
-import { TiThMenu } from "react-icons/ti";
+import { useEffect, useState } from "react";
+import { HiMenuAlt4, HiX } from "react-icons/hi";
+import pdf from "../assets/Sarthak Abhijit Rana.pdf";
+
+const navItems = [
+  { name: "About", id: "about" },
+  { name: "Experience", id: "experience" },
+  { name: "Projects", id: "projects" },
+  { name: "Skills", id: "skills" },
+  { name: "Education", id: "education" },
+  { name: "Contact", id: "contact" },
+];
+
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false)
-    
-    const navItems = [
-        { name: "Home", href: "#home" },
-        { name: "About", href: "#about" },
-        { name: "Experience", href: "#experience" },
-        { name: "Education", href: "#education" },
-        { name: "Projects", href: "#projects" },
-        { name: "Contact", href: "#contact" }
-    ]
+  const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
-    return (
-        <motion.nav 
-            className="fixed top-0 w-full left-0 z-50 bg-black/20 backdrop-blur-lg border-b"
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+  // Whichever section crosses the middle of the screen is the active one.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    document.querySelectorAll("main > section[id]").forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b border-line ${
+        isOpen ? "bg-night" : "bg-night/80 backdrop-blur-xl"
+      }`}
+    >
+      <nav className="shell flex h-16 items-center justify-between" aria-label="Main">
+        <a href="#home" className="flex items-center gap-2.5 font-display text-lg font-semibold" onClick={() => setIsOpen(false)}>
+          <span className="brand-fill grid size-8 place-items-center rounded-lg text-sm text-white" aria-hidden="true">
+            SR
+          </span>
+          Sarthak Rana
+        </a>
+
+        <ul className="hidden items-center gap-7 lg:flex">
+          {navItems.map(({ name, id }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className="block py-1 font-medium text-mist transition-colors hover:text-snow aria-[current]:text-lilac"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={pdf}
+              download
+              className="block rounded-full bg-snow px-5 py-2 font-semibold text-night transition-colors hover:bg-lilac"
+            >
+              Resume
+            </a>
+          </li>
+        </ul>
+
+        <button
+          type="button"
+          className="-mr-2 grid size-11 place-items-center text-3xl lg:hidden"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          onClick={() => setIsOpen(!isOpen)}
         >
-            <div className="mx-auto flex items-center justify-between px-6 py-4 max-w-7xl">
-                {/* Logo */}
-                <motion.div
-                    className="text-3xl bg-gradient-to-r from-purple-800 via-pink-500 to-red-500 bg-clip-text text-transparent font-bold cursor-pointer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                >
-                    {"<Sarthak/>"}
-                </motion.div>
+          {isOpen ? <HiX /> : <HiMenuAlt4 />}
+        </button>
+      </nav>
 
-                {/* Desktop Menu */}
-                <ul className="hidden md:flex items-center space-x-8">
-                    {navItems.map((item, index) => (
-                        <motion.li 
-                            key={item.name}
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            <a 
-                                href={item.href} 
-                                className="relative text-white/90 text-lg font-medium transition-all duration-300 hover:text-white
-                                         after:absolute after:left-0 after:-bottom-1 after:h-1 after:w-0 
-                                         after:bg-gradient-to-r after:from-purple-800 after:to-pink-500 
-                                         after:transition-all after:duration-300 hover:after:w-full
-                                         hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]"
-                            >
-                                {item.name}
-                            </a>
-                        </motion.li>
-                    ))}
-                </ul>
-                <motion.button
-                    className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5"
-                    onClick={() => setIsOpen(!isOpen)}
-                    whileTap={{ scale: 0.9 }}
-                >
-                    <TiThMenu className="text-3xl text-white/90 hover:text-white" />
-                </motion.button>
-            </div>
+      {isOpen && (
+        <div id="mobile-menu" className="shell h-[calc(100dvh-4rem)] overflow-y-auto pt-6 pb-10 lg:hidden">
+          <ul>
+            {navItems.map(({ name, id }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="block border-b border-line py-4 font-display text-2xl font-semibold" onClick={() => setIsOpen(false)}>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={pdf}
+            download
+            className="btn btn-main mt-8 w-full"
+          >
+            Download resume
+          </a>
+        </div>
+      )}
+    </header>
+  );
+};
 
-            {/* Mobile Menu */}
-            {isOpen && (
-                <motion.div
-                    className="md:hidden bg-black/30 backdrop-blur-lg border-t border-white/10"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <ul className="px-6 py-4 space-y-4">
-                        {navItems.map((item, index) => (
-                            <motion.li 
-                                key={item.name}
-                                initial={{ x: -20, opacity: 0 }}
-                                animate={{ x: 0, opacity: 1 }}
-                                transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                                <a 
-                                    href={item.href}
-                                    className="block text-white/90 text-lg font-medium py-2 transition-all duration-300 hover:text-white hover:pl-2
-                                             hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]"
-                                    onClick={() => setIsOpen(false)}
-                                >
-                                    {item.name}
-                                </a>
-                            </motion.li>
-                        ))}
-                    </ul>
-                </motion.div>
-            )}
-        </motion.nav>
-    )
-}
-
-export default Navbar
+export default Navbar;
