@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sarthak-rana.xyz/sitemap.xml
+Sitemap: https://sarthak-rana.me/sitemap.xml

@@ -10,7 +10,7 @@ const educationData = [
     institution: "D.R D.Y Patil Institute Of Technology, Pune",
     duration: "2023 – 2027",
     level: "Bachelor's",
-    gradient: "from-purple-500 to-pink-500",
+   
     website: "https://engg.dypvp.edu.in/"
   },
   {
@@ -20,7 +20,7 @@ const educationData = [
     institution: "Marathwada Mitramandal Jr. College Of Science, Pune",
     duration: "2021 – 2023",
     level: "12th Grade",
-    gradient: "from-blue-500 to-cyan-500",
+   
     website: "https://mminstitutes.in/page/154/junior-college-of-science"
   },
   {
@@ -30,7 +30,7 @@ const educationData = [
     institution: "Saint Tukaram English Medium School, Katraj, Pune",
     duration: "2010 – 2021",
     level: "10th Grade",
-    gradient: "from-green-500 to-emerald-500",
+   
     website: "https://chateschools.org/index.php"
   }
 ];

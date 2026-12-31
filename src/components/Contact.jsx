@@ -1,106 +1,68 @@
-import { motion } from "motion/react"
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
-import { FaSquareXTwitter } from "react-icons/fa6";
+import { useState } from "react";
+import { FiCheck, FiCopy, FiMail } from "react-icons/fi";
+import { email, socials } from "../data/links";
+import Reveal from "./sub-components/Reveal";
 
-export default function ContactSection() {
-  const contacts = [
-    {
-      id: 1,
-      icon: <FaEnvelope className="w-5 h-5" />,
-      command: "open --email",
-      link: "mailto:rsarthak2845@gmail.com",
-      text: "rsarthak2845@gmail.com",
-    },
-    {
-      id: 2,
-      icon: <FaLinkedin className="w-5 h-5" />,
-      command: "open --linkedin",
-      link: "https://www.linkedin.com/in/sarthak-rana-897519217/",
-      text: "sarthak-rana-897519217",
-    },
-    {
-      id: 3,
-      icon: <FaGithub className="w-5 h-5" />,
-      command: "open --github",
-      link: "https://github.com/Sarthak2845",
-      text: "Sarthak2845",
-    },
-    {
-      id: 4,
-      icon: <FaSquareXTwitter className="w-5 h-5" />,
-      command: "open --x",
-      link: "https://x.com/RSarthak2845",
-      text: "RSarthak2845",
-    },
-  ];
+const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
 
   return (
-    <section
-      className="min-h-screen flex flex-col justify-center items-center px-6 py-20"
-      id="contact"
-    >
-      {/* Title */}
-      <motion.div
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        viewport={{ once: true }}
-      >
-        <p className="font-mono text-purple-400 text-sm sm:text-base tracking-widest mb-3">// let's connect</p>
-        <h1 className="relative text-white/90 text-4xl sm:text-5xl lg:text-7xl font-medium hover:text-white transition-all duration-300
-                       after:absolute after:left-0 after:-bottom-1 after:h-1 after:w-0
-                       after:bg-gradient-to-r after:from-purple-800 after:to-pink-500
-                       after:transition-all after:duration-300 hover:after:w-full">
-          Contact
-        </h1>
-      </motion.div>
-
-      <motion.div
-        className="w-full max-w-2xl"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        viewport={{ once: true }}
-      >
-        <div className="animated-border rounded-2xl overflow-hidden border border-white/10 bg-[#080a10]/80 backdrop-blur-lg shadow-2xl">
-          {/* Terminal top bar */}
-          <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/10">
-            <span className="w-3 h-3 rounded-full bg-red-500" />
-            <span className="w-3 h-3 rounded-full bg-yellow-400" />
-            <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs sm:text-sm text-white/40 font-mono">~/contact.sh</span>
-          </div>
-
-          {/* Command list */}
-          <div className="p-6 sm:p-8 font-mono divide-y divide-white/5">
-            {contacts.map((item, index) => (
-              <motion.a
-                key={item.id}
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                viewport={{ once: true }}
-                className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-4 first:pt-0 last:pb-0 hover:pl-2 transition-all duration-300"
+    <section id="contact" className="pt-20 pb-8 lg:pt-28">
+      <div className="shell">
+        <Reveal>
+          <div className="brand-fill rounded-[2rem] px-6 py-16 text-center text-white sm:py-24">
+            <h2 className="text-4xl sm:text-6xl">Let’s build something together</h2>
+            <p className="mx-auto mt-5 max-w-md text-lg">
+              Have a project, a role or a question? My inbox is open.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <a href={`mailto:${email}`} className="btn bg-white text-night">
+                <FiMail />
+                {email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="btn min-w-36 cursor-pointer border border-white/50 hover:bg-white/15"
               >
-                <div className="flex items-center gap-3 text-sm sm:text-base">
-                  <span className="text-purple-400">$</span>
-                  <span className="text-green-400">{item.command}</span>
-                  <span className="text-white/50 group-hover:text-cyan-300 transition-colors duration-300">
-                    {item.icon}
-                  </span>
-                </div>
-                <span className="text-white/40 group-hover:text-white text-xs sm:text-sm pl-6 sm:pl-0 transition-colors duration-300">
-                  {item.text}
-                </span>
-              </motion.a>
-            ))}
+                {copied ? <FiCheck /> : <FiCopy />}
+                <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </Reveal>
+
+        <footer className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-6 text-mist">
+          <p>© {new Date().getFullYear()} Sarthak Rana</p>
+          <ul className="flex flex-wrap gap-x-6">
+            {socials.map((social) => (
+              <li key={social.name}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center gap-2 font-medium transition-colors hover:text-snow"
+                >
+                  <social.icon />
+                  {social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      </div>
     </section>
   );
-}
+};
+
+export default Contact;

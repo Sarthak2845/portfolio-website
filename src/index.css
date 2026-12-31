@@ -1,89 +1,193 @@
-@import url('https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;500;700&family=Orbitron:wght@500;700;800&display=swap');
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Outfit", "Figtree", system-ui, sans-serif;
+  --color-night: #0f0b1a;
+  --color-panel: #1b1530;
+  --color-raised: #272040;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-snow: #f3f0fa;
+  --color-mist: #b3adc6;
+  --color-violet: #7c3aed;
+  --color-lilac: #b9a3ff;
+  --color-pink: #ec4899;
+  --color-mint: #4ade80;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    color-scheme: dark;
+  }
 
-body {
-  overflow-x: hidden;
-}
+  body {
+    background: var(--color-night);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
 
-.loader {
-  width: 60px;
-  aspect-ratio: 1;
-  border: 8px solid #000;
-  box-sizing: border-box;
-  background: 
-    radial-gradient(farthest-side,#fff 98%,#0000) top,
-    radial-gradient(farthest-side,#fff 98%,#0000) top,
-    radial-gradient(farthest-side,#fff 98%,#0000) left,
-    radial-gradient(farthest-side,#fff 98%,#0000) right,
-    radial-gradient(farthest-side,#fff 98%,#0000) bottom,
-    #000;
-  background-size: 15px 15px;
-  background-repeat: no-repeat;
-  filter: blur(3px) contrast(10); 
-  animation: l19 2s infinite;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
 
-@media (min-width: 640px) {
-  .loader {
-    width: 80px;
-    border: 10px solid #000;
-    background-size: 20px 20px;
-    filter: blur(4px) contrast(10);
+  ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 3px;
   }
 }
 
-@keyframes l19 {
-  0%   {background-position:top,top,left,right,bottom}
-  25%  {background-position:right,top,left,right,bottom}
-  50%  {background-position:bottom,top,left,right,bottom}
-  75%  {background-position:left,top,left,right,bottom}
-  100% {background-position:top,top,left,right,bottom}
-}
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 
-@keyframes borderGlow {
-  0%, 100% {
-    border-color: rgba(168, 85, 247, 0.3);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
-  }
-  25% {
-    border-color: rgba(236, 72, 153, 0.4);
-    box-shadow: 0 0 25px rgba(236, 72, 153, 0.3);
-  }
-  50% {
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
-  }
-  75% {
-    border-color: rgba(34, 197, 94, 0.4);
-    box-shadow: 0 0 25px rgba(34, 197, 94, 0.3);
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
   }
 }
 
-.animated-border {
-  animation: borderGlow 4s ease-in-out infinite;
-  transition: all 0.3s ease;
+@utility brand-fill {
+  background-image: linear-gradient(135deg, var(--color-violet), #d6338a);
 }
 
-.animated-border:hover {
-  animation-duration: 2s;
-  transform: translateY(-2px);
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+  transition: 0.25s;
+  transition-property: background-color, border-color, box-shadow, translate;
+
+  &:hover {
+    translate: 0 -2px;
+  }
 }
 
-::-webkit-scrollbar {
-  width: 10px;
+@utility btn-main {
+  background-image: linear-gradient(135deg, var(--color-violet), #d6338a);
+  color: #fff;
+  box-shadow: 0 10px 30px -8px rgb(124 58 237 / 0.7);
+
+  &:hover {
+    box-shadow: 0 16px 40px -8px rgb(214 51 138 / 0.7);
+  }
 }
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
+
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+
+  &:hover {
+    border-color: rgb(255 255 255 / 0.35);
+    background: rgb(255 255 255 / 0.1);
+  }
 }
-::-webkit-scrollbar-thumb {
- background: linear-gradient(to top, #ec4899, #ef4444, #f97316);
-border-radius: 9999px;
+
+/* A panel with a soft light that follows the pointer (see Card.jsx) */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-panel);
+  transition: border-color 0.3s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(26rem circle at var(--x, 50%) var(--y, 0%), rgb(167 139 250 / 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: rgb(185 163 255 / 0.4);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+}
+
+.card-featured {
+  background:
+    radial-gradient(36rem 30rem at 85% 30%, rgb(124 58 237 / 0.5), transparent 70%),
+    radial-gradient(26rem 20rem at 60% 110%, rgb(236 72 153 / 0.25), transparent 70%), var(--color-panel);
+}
+
+/* A band of light circling the portrait */
+.portrait-ring {
+  position: relative;
+  padding: 0.9rem;
+}
+
+.portrait-ring::before,
+.portrait-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 10%, var(--color-lilac), var(--color-pink), transparent 55%, transparent 65%, var(--color-violet), transparent 95%);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: ring 9s linear infinite;
+  will-change: rotate;
+}
+
+.portrait-ring::after {
+  inset: -1.1rem;
+  opacity: 0.4;
+  mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+@keyframes ring {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(40rem 32rem at 82% 20%, rgb(124 58 237 / 0.34), transparent 70%),
+    radial-gradient(34rem 26rem at 8% 95%, rgb(236 72 153 / 0.17), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }
